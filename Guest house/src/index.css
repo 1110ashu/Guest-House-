@@ -1,0 +1,943 @@
+/* === GLOBAL STYLES === */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background-color: #f8f8f8;
+  color: #333;
+  scroll-behavior: smooth;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+/* === HERO SECTION === */
+.home-content {
+  background-image: url('https://images.unsplash.com/photo-1611892440504-42a792e24d32');
+  background-size: cover;
+  background-position: center;
+  height: 85vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  text-align: center;
+  position: relative;
+  padding: 0 20px;
+}
+
+.home-content::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 0;
+}
+
+.home-content h1,
+.home-content p,
+.home-content button {
+  position: relative;
+  z-index: 2;
+}
+
+.home-content h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+}
+
+.home-content p {
+  font-size: 1.2rem;
+  margin-bottom: 25px;
+  max-width: 600px;
+}
+
+.home-content button {
+  background-color: #ffb400;
+  border: none;
+  padding: 12px 35px;
+  border-radius: 30px;
+  font-size: 1rem;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.home-content button:hover {
+  background-color: #e09e00;
+  transform: scale(1.05);
+}
+
+/* === ROOMS SECTION === */
+.rooms {
+  background-color: #fff;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.rooms h2 {
+  font-size: 2.4rem;
+  color: #0a3d62;
+  margin-bottom: 50px;
+  font-weight: 700;
+  position: relative;
+}
+
+.rooms h2::after {
+  content: "";
+  width: 80px;
+  height: 3px;
+  background: #ffb400;
+  display: block;
+  margin: 10px auto 0;
+  border-radius: 5px;
+}
+
+.room-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.room-card {
+  background: #f9f9f9;
+  border-radius: 15px;
+  width: 300px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.room-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.room-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.room-card h3 {
+  color: #0a3d62;
+  margin-top: 15px;
+  font-size: 1.3rem;
+}
+
+.room-card p {
+  padding: 10px 15px 20px;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+/* === DESTINATIONS SECTION === */
+.destinations {
+  padding: 80px 20px;
+  background-color: #f1f4f9;
+  text-align: center;
+}
+
+.destinations h2 {
+  font-size: 2.4rem;
+  color: #0a3d62;
+  margin-bottom: 50px;
+  font-weight: 700;
+  position: relative;
+}
+
+.destinations h2::after {
+  content: "";
+  width: 80px;
+  height: 3px;
+  background: #ffb400;
+  display: block;
+  margin: 10px auto 0;
+  border-radius: 5px;
+}
+
+.destination-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 25px;
+  justify-items: center;
+}
+
+.destination-card {
+  background: #fff;
+  border-radius: 15px;
+  overflow: hidden;
+  width: 250px;
+  transition: all 0.4s ease;
+  position: relative;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+}
+
+.destination-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  transition: 0.4s ease;
+}
+
+.destination-card h3 {
+  padding: 15px 0;
+  color: #0a3d62;
+  font-size: 1.1rem;
+  background-color: #f8f8f8;
+  margin: 0;
+  transition: 0.3s ease;
+}
+
+.destination-card:hover img {
+  transform: scale(1.1);
+  filter: brightness(0.8);
+}
+
+.destination-card:hover h3 {
+  background-color: #ffb400;
+  color: white;
+}
+
+/* === BOOKING PAGE === */
+.booking-page {
+  background-image: url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c");
+  background-size: cover;
+  background-position: center;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+  position: relative;
+}
+
+.booking-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 0;
+}
+
+.booking-container {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 40px 50px;
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+  z-index: 1;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(6px);
+}
+
+.booking-container h1 {
+  color: #0a3d62;
+  margin-bottom: 10px;
+  font-size: 1.8rem;
+}
+
+.booking-container p {
+  color: #555;
+  margin-bottom: 25px;
+  font-size: 1rem;
+}
+
+/* FORM */
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.form-group label {
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #ffb400;
+  outline: none;
+  box-shadow: 0 0 5px rgba(255, 180, 0, 0.5);
+}
+
+.form-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.booking-form button {
+  background-color: #ffb400;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.booking-form button:hover {
+  background-color: #e09e00;
+  transform: scale(1.05);
+}
+
+/* === RESPONSIVE DESIGN === */
+@media (max-width: 768px) {
+  .home-content h1 {
+    font-size: 2.2rem;
+  }
+
+  .home-content p {
+    font-size: 1rem;
+  }
+
+  .room-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .destination-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+
+
+/* === FOOTER SECTION === */
+.footer {
+  background-color: #0a3d62;
+  color: #ffffff;
+  padding: 60px 20px 30px;
+  font-family: "Poppins", sans-serif;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* About Section */
+.footer-about {
+  margin-top: 20px;
+  flex: 1 1 250px;
+}
+
+.footer-about h3 {
+  font-size: 1.8rem;
+
+  margin-bottom: 15px;
+}
+
+.footer-about p {
+  font-size: 1rem;
+  color: #ddd;
+  line-height: 1.6;
+}
+
+/* Links Section */
+.footer-links {
+  flex: 1 1 200px;
+}
+
+.footer-links h4 {
+
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links li {
+  margin: 8px 0;
+}
+
+.footer-links a {
+  text-decoration: none;
+  color: #ddd;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #ffb400;
+}
+
+/* Contact Section */
+.footer-contact {
+  flex: 1 1 250px;
+}
+
+.footer-contact h4 {
+  
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+}
+
+.footer-contact p {
+  font-size: 1rem;
+  color: #ddd;
+  margin: 6px 0;
+}
+
+/* Social Icons (Optional) */
+.footer-social {
+  flex: 1 1 200px;
+}
+
+.footer-social h4 {
+  color: #ffb400;
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+}
+
+
+
+
+
+/* Footer Bottom */
+.footer-bottom {
+  text-align: center;
+  padding-top: 25px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  margin-top: 30px;
+}
+
+.footer-bottom p {
+  color: #bbb;
+  font-size: 0.95rem;
+}
+
+
+
+
+/* 🌍 Trending Destinations Section */
+.destinations {
+  text-align: center;
+  padding: 70px 20px;
+  background-color: #f5f6fa;
+}
+
+.destinations h2 {
+  color: #0a3d62;
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+
+.destinations p {
+  color: #555;
+  margin-bottom: 50px;
+  font-size: 1.1rem;
+}
+
+.dest-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  justify-items: center;
+}
+
+.dest-card {
+  background-color: white;
+  width: 100%;
+  max-width: 300px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+  overflow: hidden;
+  transition: all 0.35s ease;
+}
+
+.dest-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+}
+
+.dest-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.dest-card h3 {
+  color: #0a3d62;
+  margin: 15px 0 8px;
+  font-size: 1.2rem;
+}
+
+.dest-card p {
+  padding: 0 15px 20px;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+
+/* 💸 Deals for the Weekend Section */
+.deals {
+  text-align: center;
+  padding: 80px 20px;
+  background-color: #f5f6fa;
+}
+
+.deals h2 {
+  color: #0a3d62;
+  font-size: 2.4rem;
+  margin-bottom: 10px;
+}
+
+.deals p {
+  color: #555;
+  margin-bottom: 40px;
+  font-size: 1.1rem;
+}
+
+.deal-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  justify-items: center;
+}
+
+.deal-card {
+  background-color: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+  transition: all 0.3s ease;
+  max-width: 330px;
+}
+
+.deal-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+.deal-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.deal-card:hover img {
+  transform: scale(1.05);
+}
+
+.deal-info {
+  padding: 20px;
+  text-align: left;
+}
+
+.deal-info h3 {
+  color: #0a3d62;
+  margin-bottom: 8px;
+  font-size: 1.2rem;
+}
+
+.deal-info p {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.5;
+}
+
+.price {
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #0a3d62;
+}
+
+.price .old {
+  text-decoration: line-through;
+  color: #999;
+  margin-right: 8px;
+}
+
+.deal-info button {
+  margin-top: 12px;
+  background-color: #0a3d62;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.deal-info button:hover {
+  background-color: #f8c291;
+  color: #0a3d62;
+  transform: scale(1.05);
+}
+
+
+/* 🌿 Facilities Section */
+.facilities {
+  padding: 80px 20px;
+  background: #f8f9fa;
+  text-align: center;
+}
+
+.facilities h2 {
+  color: #0a3d62;
+  font-size: 2.3rem;
+  margin-bottom: 10px;
+}
+
+.facilities p {
+  color: #555;
+  margin-bottom: 40px;
+  font-size: 1.1rem;
+}
+
+/* Facility list (simple rows) */
+.facility-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+
+/* Each row item */
+.facility-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: white;
+  padding: 20px 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  width: 80%;
+  max-width: 800px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.facility-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+
+.facility-item img {
+  width: 60px;
+  height: 60px;
+}
+
+.facility-item h3 {
+  color: #0a3d62;
+  margin-bottom: 5px;
+  font-size: 1.2rem;
+  text-align: left;
+}
+
+.facility-item p {
+  color: #555;
+  font-size: 0.95rem;
+  text-align: left;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+  .facility-item {
+    flex-direction: column;
+    text-align: center;
+    width: 95%;
+  }
+  .facility-item img {
+    margin-bottom: 10px;
+  }
+}
+
+
+/* 🌟 General Food Page Styling */
+.food-page {
+  font-family: 'Poppins', sans-serif;
+  color: #333;
+  background-color: #fff;
+  overflow-x: hidden;
+}
+
+/* 🥂 Hero Section */
+.food-hero {
+  background: linear-gradient(to right, rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+    url("https://assets.publishing.service.gov.uk/media/68763c6bcfc3756455bb6a42/s960_Food.jpeg") center/cover no-repeat;
+  color: #fff;
+  text-align: center;
+  padding: 120px 20px;
+}
+
+.food-hero h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.food-hero p {
+  font-size: 1.2rem;
+  max-width: 700px;
+  margin: 15px auto 0;
+  line-height: 1.6;
+}
+
+/* 🍴 About Section */
+.food-about {
+  text-align: center;
+  padding: 80px 20px;
+  background-color: #f8f9fa;
+}
+
+.food-about h2 {
+  font-size: 2rem;
+  color: #0a3d62;
+  margin-bottom: 15px;
+}
+
+.food-about p {
+  max-width: 800px;
+  margin: 0 auto 30px;
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.6;
+}
+
+.food-about img {
+  width: 85%;
+  max-width: 800px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* 🍛 Menu Section */
+.menu-section {
+  background-color: #fff;
+  text-align: center;
+  padding: 100px 30px;
+}
+
+.menu-section h2 {
+  font-size: 2.3rem;
+  color: #0a3d62;
+  margin-bottom: 10px;
+}
+
+.menu-intro {
+  color: #555;
+  font-size: 1.1rem;
+  max-width: 800px;
+  margin: 0 auto 40px;
+}
+
+.menu-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+}
+
+/* Each Category (Veg, Non-Veg, Chinese, Thali) */
+.menu-block {
+  background-color: #f8f9fa;
+  border-radius: 15px;
+  padding: 30px;
+  width: 340px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+}
+
+.menu-block:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.menu-block h3 {
+  color: #0a3d62;
+  border-bottom: 2px solid #f8c291;
+  display: inline-block;
+  margin-bottom: 25px;
+  padding-bottom: 5px;
+  font-size: 1.3rem;
+}
+
+/* Menu Items */
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 8px;
+  margin: 6px 0;
+
+}
+
+.menu-item img {
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  object-fit: cover;
+  z-index: 1;
+  pointer-events: none;
+  transition: transform 0.3s ease;
+}
+
+.menu-item:hover img {
+  transform: scale(1.08);
+}
+
+.menu-info h4 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #0a3d62;
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.menu-info span {
+  color: #e17055;
+  font-weight: 600;
+}
+
+.menu-info p {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* 💬 Customer Reviews */
+.food-reviews {
+  background-color: #0a3d62;
+  color: #fff;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.food-reviews h2 {
+  color: #f8c291;
+  font-size: 2rem;
+  margin-bottom: 40px;
+}
+
+.review-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.review {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 25px;
+  border-radius: 10px;
+  max-width: 320px;
+  font-style: italic;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.review:hover {
+  transform: translateY(-6px);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.review h4 {
+  margin-top: 15px;
+  color: #f8c291;
+}
+
+/*menu button styling*/
+
+.btn-box {
+  margin-left: auto;
+  z-index: 10;
+  position: relative;
+}
+
+.qty-controller {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f8f8f8;
+  padding: 4px 8px;
+  border-radius: 8px;
+  box-shadow: 0 0 6px rgba(0,0,0,0.1);
+  z-index: 11;
+  position: relative;
+}
+
+.add-btn {
+  background: #ff6600;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+.fancy-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  margin: 20px auto;
+  width: 80%;
+  transition: 0.3s;
+}
+
+.fancy-card:hover {
+  transform: scale(1.01);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.order-list ul {
+  list-style: none;
+  padding: 0;
+}
+
+.order-list li {
+  padding: 6px 0;
+  font-size: 17px;
+  border-bottom: 1px solid #eee;
+}
+.menu-item button {
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+
+
+
